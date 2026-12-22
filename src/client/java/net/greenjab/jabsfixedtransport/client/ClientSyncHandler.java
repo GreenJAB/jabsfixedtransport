@@ -2,7 +2,7 @@ package net.greenjab.jabsfixedtransport.client;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.greenjab.jabsfixedtransport.JabsFixedTransport;
-import net.greenjab.jabsfixedtransport.client.screens.MapBookScreen;
+import net.greenjab.jabsfixedtransport.client.map_book.MapBookScreen;
 import net.greenjab.jabsfixedtransport.network.*;
 import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookState;
 import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookStateManager;

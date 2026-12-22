@@ -18,10 +18,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.minecart.*;
 import net.minecraft.world.item.ItemStack;
@@ -101,7 +98,9 @@ public class FixedFurnaceMinecartEntity extends MinecartFurnace {
 
             if (this.getDeltaMovement().horizontalDistance()>0.4) {
                 DamageSource damageSource = this.damageSources().source(DamageTypeRegistry.TRAIN, this);
-                level.getEntities(this, this.getBoundingBox(), EntitySelector.NO_CREATIVE_OR_SPECTATOR).forEach(e->e.hurt(damageSource, (float) (4 * this.getDeltaMovement().horizontalDistance())));
+                level.getEntities(this, this.getBoundingBox(), entity -> !(
+                        (entity instanceof Player player && (entity.isSpectator() || player.isCreative())) || !(entity instanceof LivingEntity)
+                )).forEach(e->e.hurt(damageSource, (float) (4 * this.getDeltaMovement().horizontalDistance())));
             }
 
         } else if (this.hasFuel() && this.random.nextInt(4) == 0) this.level().addParticle(

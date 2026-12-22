@@ -39,6 +39,9 @@ public class MixsonRegistry {
                         rules.add(makeRule("jabsfixedtransport:waxed_exposed_copper_rail", "jabsfixedtransport:exposed_copper_rail"));
                         rules.add(makeRule("jabsfixedtransport:waxed_weathered_copper_rail", "jabsfixedtransport:weathered_copper_rail"));
                         rules.add(makeRule("jabsfixedtransport:waxed_oxidized_copper_rail", "jabsfixedtransport:oxidized_copper_rail"));
+                        rules.add(makeRule("jabsfixedtransport:exposed_copper_rail", "jabsfixedtransport:copper_rail"));
+                        rules.add(makeRule("jabsfixedtransport:weathered_copper_rail", "jabsfixedtransport:exposed_copper_rail"));
+                        rules.add(makeRule("jabsfixedtransport:oxidized_copper_rail", "jabsfixedtransport:weathered_copper_rail"));
                         provider.add("rules", rules);
                         newCase.add("block_state_provider", provider);
                         newCase.addProperty("item_damage_per_use", 1);
