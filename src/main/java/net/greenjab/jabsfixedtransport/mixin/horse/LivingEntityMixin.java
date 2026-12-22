@@ -1,5 +1,7 @@
 package net.greenjab.jabsfixedtransport.mixin.horse;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
-    @ModifyConstant(method = "getVisibilityPercent",constant = @Constant(doubleValue = 1.0))
+    @ModifyConstant(method = "getVisibilityPercent", constant = @Constant(doubleValue = 1.0))
     private double zombieHorseSneaky(double constant){
         LivingEntity LE = (LivingEntity) (Object)this;
         Entity vehicle = LE.getVehicle();

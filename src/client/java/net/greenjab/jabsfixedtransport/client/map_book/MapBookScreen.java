@@ -1,11 +1,8 @@
-package net.greenjab.jabsfixedtransport.client.screens;
+package net.greenjab.jabsfixedtransport.client.map_book;
 
-import net.greenjab.jabsfixedtransport.client.map_book.MapTile;
 import net.greenjab.jabsfixedtransport.network.MapBookPlayer;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookItem;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookState;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookStateManager;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapStateData;
+import net.greenjab.jabsfixedtransport.registry.item.map_book.*;
+import net.greenjab.jabsfixedtransport.registry.registries.ItemRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +11,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -353,8 +349,8 @@ public class MapBookScreen extends Screen {
     }
 
     private static int getMapBookId(ItemStack stack) {
-        MapId mapIdComponent = stack.getOrDefault(DataComponents.MAP_ID, new MapId(0));
-        return mapIdComponent.id();
+        MapBookContents mapIdComponent = stack.getOrDefault(ItemRegistry.MAP_BOOK_ID, MapBookContents.EMPTY);
+        return mapIdComponent.id;
     }
 
     private void setScale(float newScale, float mouseX, float mouseY) {

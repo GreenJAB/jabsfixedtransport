@@ -3,12 +3,10 @@ package net.greenjab.jabsfixedtransport.client.mixin.map;
 import com.mojang.blaze3d.platform.Window;
 import net.greenjab.jabsfixedtransport.JabsFixedTransport;
 import net.greenjab.jabsfixedtransport.client.JabsFixedTransportClient;
-import net.greenjab.jabsfixedtransport.client.screens.MapBookScreen;
+import net.greenjab.jabsfixedtransport.client.map_book.MapBookScreen;
 import net.greenjab.jabsfixedtransport.network.MapBookPlayer;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookItem;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookState;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapBookStateManager;
-import net.greenjab.jabsfixedtransport.registry.item.map_book.MapStateData;
+import net.greenjab.jabsfixedtransport.registry.item.map_book.*;
+import net.greenjab.jabsfixedtransport.registry.registries.ItemRegistry;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -229,10 +227,7 @@ public abstract class LocatorBarMixin {
             }
         }
 
-        int id = -1;
-        if (stack.has(DataComponents.MAP_ID)) {
-            id = stack.get(DataComponents.MAP_ID).id();
-        }
+        int id = stack.getOrDefault(ItemRegistry.MAP_BOOK_ID, MapBookContents.EMPTY).id;
         Player thisPlayer = minecraft.player;
         MapBookState mps = MapBookStateManager.INSTANCE.getClientMapBookState(id);
         if (mps != null ) {
